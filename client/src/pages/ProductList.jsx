@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { apiUrl } from "../config/api";
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
@@ -24,9 +25,7 @@ export default function ProductList() {
         ...filterParams,
       }).toString();
 
-      const res = await axios.get(
-        `http://localhost:5000/api/products?${query}`
-      );
+      const res = await axios.get(apiUrl(`/api/products?${query}`));
 
       setProducts(res.data.products);
       setTotalPages(res.data.pagination.total);
@@ -64,7 +63,7 @@ export default function ProductList() {
   const deleteProduct = async (id) => {
     if (window.confirm("Are you sure you want to delete this product?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/products/${id}`);
+        await axios.delete(apiUrl(`/api/products/${id}`));
         applyFilters();
       } catch (error) {
         console.error("Error deleting product:", error);

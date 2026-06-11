@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { apiUrl } from "../config/api";
 
 function UploadIcon() {
   return (
@@ -79,15 +80,11 @@ export default function AddProduct() {
         formData.append("images", img);
       });
 
-      const response = await axios.post(
-        "http://localhost:5000/api/products",
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+      await axios.post(apiUrl("/api/products"), formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
 
       alert("Product added successfully!");
       setProductName("");

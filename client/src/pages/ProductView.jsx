@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { apiUrl } from "../config/api";
 
 export default function ProductView() {
   const { id } = useParams();
@@ -16,9 +17,7 @@ export default function ProductView() {
 
   const fetchProduct = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:5000/api/products/${id}`
-      );
+      const res = await axios.get(apiUrl(`/api/products/${id}`));
       setProduct(res.data);
       setEditData({
         productName: res.data.productName,
@@ -35,7 +34,7 @@ export default function ProductView() {
       formData.append("productName", editData.productName);
       formData.append("price", editData.price);
 
-      await axios.put(`http://localhost:5000/api/products/${id}`, formData);
+      await axios.put(apiUrl(`/api/products/${id}`), formData);
       setIsEditing(false);
       fetchProduct();
       alert("Product updated successfully");
@@ -48,7 +47,7 @@ export default function ProductView() {
   const handleDelete = async () => {
     if (window.confirm("Are you sure you want to delete this product?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/products/${id}`);
+        await axios.delete(apiUrl(`/api/products/${id}`));
         alert("Product deleted successfully");
         navigate("/products");
       } catch (error) {
